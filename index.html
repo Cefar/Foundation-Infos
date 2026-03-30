@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FGF Wiki Ultra++</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+}
+
+header {
+  padding:20px;
+  text-align:center;
+  font-size:28px;
+  font-weight:bold;
+}
+
+.search {
+  text-align:center;
+  margin:20px;
+}
+
+input {
+  padding:10px;
+  width:250px;
+  border-radius:10px;
+  border:none;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  transition:0.3s;
+  cursor:pointer;
+}
+
+.card:hover {
+  transform:scale(1.05);
+  background: rgba(255,255,255,0.2);
+}
+
+.lang {
+  text-align:center;
+  margin-top:10px;
+}
+
+button {
+  margin:5px;
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>FGF Wiki Ultra++</header>
+
+<div class="lang">
+  <button onclick="setLang('de')">DE</button>
+  <button onclick="setLang('en')">EN</button>
+  <button onclick="setLang('fr')">FR</button>
+</div>
+
+<div class="search">
+  <input type="text" id="search" placeholder="Search..." onkeyup="filterCards()">
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const data = [
+  {de:"Tag 1",en:"Day 1",fr:"Jour 1"},
+  {de:"Tag 2",en:"Day 2",fr:"Jour 2"},
+  {de:"Tag 3",en:"Day 3",fr:"Jour 3"},
+  {de:"Tag 4",en:"Day 4",fr:"Jour 4"},
+  {de:"Tag 5",en:"Day 5",fr:"Jour 5"},
+  {de:"Tag 6",en:"Day 6",fr:"Jour 6"}
+];
+
+let lang = localStorage.getItem("lang") || "de";
+
+function setLang(l){
+  lang = l;
+  localStorage.setItem("lang", l);
+  render();
+}
+
+function render(){
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  data.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerText = item[lang];
+    grid.appendChild(div);
+  });
+}
+
+function filterCards(){
+  const val = document.getElementById("search").value.toLowerCase();
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card=>{
+    card.style.display = card.innerText.toLowerCase().includes(val) ? "block":"none";
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
